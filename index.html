@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FrostCraft — Freeze-Dried Business Complete Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #F7F3EE;
+  --deep: #1A1209;
+  --amber: #D4862A;
+  --amber-light: #F0B860;
+  --amber-pale: #FDF4E7;
+  --jade: #2A7A5A;
+  --jade-light: #3DAB7C;
+  --jade-pale: #E8F7F1;
+  --rust: #C0432A;
+  --rust-pale: #FDF0ED;
+  --ink: #2D2416;
+  --muted: #7A6C58;
+  --border: rgba(212,134,42,0.18);
+  --shadow: 0 4px 40px rgba(26,18,9,0.12);
+  --shadow-lg: 0 12px 60px rgba(26,18,9,0.18);
+  --r: 16px;
+  --rm: 10px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--ink);line-height:1.7;overflow-x:hidden}
+
+/* scrollbar */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--cream)}
+::-webkit-scrollbar-thumb{background:var(--amber);border-radius:3px}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(247,243,238,0.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:0 5vw}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:62px;max-width:1300px;margin:0 auto}
+.nav-logo{font-family:'Playfair Display',serif;font-size:22px;font-weight:900;color:var(--deep);letter-spacing:-0.5px}
+.nav-logo span{color:var(--amber)}
+.nav-links{display:flex;gap:6px;flex-wrap:wrap}
+.nav-links a{font-size:11px;font-weight:500;color:var(--muted);text-decoration:none;padding:5px 10px;border-radius:20px;transition:all .2s;letter-spacing:0.5px;text-transform:uppercase}
+.nav-links a:hover{background:var(--amber-pale);color:var(--amber)}
+.hamburger{display:none;flex-direction:column;gap:4px;cursor:pointer;padding:4px}
+.hamburger span{width:22px;height:2px;background:var(--ink);border-radius:2px;transition:.3s}
+@media(max-width:860px){.nav-links{display:none;position:absolute;top:62px;left:0;right:0;background:var(--cream);padding:12px 5vw 16px;flex-direction:column;border-bottom:1px solid var(--border);gap:2px}.nav-links.open{display:flex}.hamburger{display:flex}}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;padding:100px 5vw 60px;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 70% 40%, rgba(212,134,42,0.12) 0%, transparent 60%), radial-gradient(ellipse 50% 50% at 20% 80%, rgba(42,122,90,0.08) 0%, transparent 50%)}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(212,134,42,0.04) 1px, transparent 1px),linear-gradient(90deg,rgba(212,134,42,0.04) 1px,transparent 1px);background-size:60px 60px;pointer-events:none}
+.hero-content{max-width:1300px;margin:0 auto;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;position:relative;z-index:2}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;background:var(--amber-pale);border:1px solid var(--amber);border-radius:20px;padding:5px 14px;font-size:11px;font-weight:500;color:var(--amber);letter-spacing:1px;text-transform:uppercase;margin-bottom:20px}
+.hero-tag::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--amber);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.4)}}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(36px,5vw,68px);font-weight:900;line-height:1.1;color:var(--deep);margin-bottom:20px}
+.hero-title em{color:var(--amber);font-style:italic}
+.hero-sub{font-size:16px;color:var(--muted);max-width:480px;margin-bottom:32px;line-height:1.8}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn-primary{background:var(--amber);color:#fff;padding:13px 26px;border-radius:30px;font-weight:500;font-size:14px;text-decoration:none;border:none;cursor:pointer;transition:.2s;display:inline-block}
+.btn-primary:hover{background:var(--deep);transform:translateY(-1px)}
+.btn-outline{background:transparent;color:var(--amber);padding:12px 26px;border-radius:30px;font-weight:500;font-size:14px;text-decoration:none;border:1.5px solid var(--amber);cursor:pointer;transition:.2s;display:inline-block}
+.btn-outline:hover{background:var(--amber);color:#fff}
+.hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.stat-card{background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:20px;transition:.3s}
+.stat-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.stat-num{font-family:'Playfair Display',serif;font-size:32px;font-weight:900;color:var(--amber);line-height:1}
+.stat-label{font-size:12px;color:var(--muted);margin-top:4px;font-weight:400}
+.stat-sub{font-size:10px;color:var(--jade);margin-top:2px;font-weight:500}
+@media(max-width:860px){.hero-content{grid-template-columns:1fr}.hero-stats{grid-template-columns:repeat(2,1fr)}}
+
+/* SECTIONS */
+section{padding:80px 5vw;max-width:1300px;margin:0 auto}
+.section-tag{font-family:'Space Mono',monospace;font-size:10px;color:var(--amber);letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(28px,4vw,46px);font-weight:900;color:var(--deep);line-height:1.15;margin-bottom:12px}
+.section-sub{font-size:15px;color:var(--muted);max-width:580px;line-height:1.8}
+
+/* DIVIDER */
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent);margin:0 5vw}
+
+/* TABS */
+.tab-group{display:flex;gap:6px;flex-wrap:wrap;margin:28px 0 20px;padding:4px;background:rgba(26,18,9,0.04);border-radius:30px;width:fit-content;max-width:100%}
+.tab-btn{padding:8px 18px;border-radius:24px;border:none;background:transparent;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;color:var(--muted);cursor:pointer;transition:.2s;white-space:nowrap;letter-spacing:0.3px}
+.tab-btn.active{background:#fff;color:var(--amber);box-shadow:0 2px 8px rgba(26,18,9,0.1)}
+.tab-panel{display:none}.tab-panel.active{display:block}
+
+/* PRODUCT TABLE */
+.table-wrap{overflow-x:auto;border-radius:var(--r);border:1px solid var(--border);margin-top:16px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+thead th{background:var(--deep);color:var(--amber-light);padding:12px 14px;text-align:left;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:1px;text-transform:uppercase;white-space:nowrap}
+tbody tr{border-bottom:1px solid var(--border);transition:.15s}
+tbody tr:hover{background:var(--amber-pale)}
+tbody td{padding:10px 14px;vertical-align:middle;color:var(--ink)}
+tbody tr:last-child{border:none}
+.tier-badge{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:500;padding:3px 9px;border-radius:12px;white-space:nowrap}
+.t1{background:#FFF3DC;color:#7A4500}.t2{background:#E8F7F1;color:#0F5E3D}.t3{background:#EEF4FF;color:#2040A0}
+.margin-bar{width:80px;height:6px;background:rgba(0,0,0,0.08);border-radius:3px;display:inline-block;overflow:hidden}
+.margin-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--jade),var(--jade-light))}
+.profit-val{font-family:'Space Mono',monospace;font-size:11px;font-weight:700;color:var(--jade)}
+.loss-val{color:var(--rust)}
+
+/* SEASON CARDS */
+.season-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin-top:16px}
+.season-card{background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:18px;transition:.3s;position:relative;overflow:hidden}
+.season-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--amber),var(--amber-light))}
+.season-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.sc-name{font-weight:500;font-size:14px;color:var(--deep);margin-bottom:6px}
+.sc-season{font-size:12px;color:var(--amber);font-family:'Space Mono',monospace;margin-bottom:8px}
+.sc-price{font-size:12px;color:var(--jade);font-weight:500;margin-bottom:4px}
+.sc-location{font-size:11px;color:var(--muted);display:flex;align-items:flex-start;gap:4px}
+.sc-location::before{content:'📍';font-size:11px;flex-shrink:0}
+.sc-tip{margin-top:8px;font-size:11px;background:var(--amber-pale);padding:6px 9px;border-radius:8px;color:var(--amber);font-style:italic}
+
+/* INFO CARDS */
+.info-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:16px}
+.info-card{background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:20px;transition:.3s}
+.info-card:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.info-icon{font-size:24px;margin-bottom:10px}
+.info-card h4{font-weight:500;font-size:14px;color:var(--deep);margin-bottom:8px}
+.info-card p,.info-card li{font-size:12px;color:var(--muted);line-height:1.7}
+.info-card ul{padding-left:14px}
+.pill{display:inline-block;font-size:10px;padding:2px 8px;border-radius:10px;margin:2px;font-weight:500}
+.pill-a{background:var(--amber-pale);color:var(--amber)}.pill-g{background:var(--jade-pale);color:var(--jade)}.pill-r{background:var(--rust-pale);color:var(--rust)}
+
+/* MACHINE CARDS */
+.machine-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:20px;margin-top:20px}
+.machine-card{background:#fff;border:1px solid var(--border);border-radius:var(--r);overflow:hidden;transition:.3s;position:relative}
+.machine-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.machine-header{background:var(--deep);padding:18px 20px;display:flex;justify-content:space-between;align-items:center}
+.machine-name{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:var(--amber-light)}
+.machine-badge{font-size:10px;background:rgba(212,134,42,0.2);color:var(--amber-light);padding:3px 9px;border-radius:10px;font-family:'Space Mono',monospace;letter-spacing:.5px}
+.machine-body{padding:18px 20px}
+.spec-row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border);font-size:12px}
+.spec-row:last-child{border:none}
+.spec-label{color:var(--muted)}.spec-val{color:var(--ink);font-weight:500}
+.machine-price{background:var(--amber-pale);padding:12px 16px;margin:12px 0;border-radius:10px;text-align:center}
+.machine-price-num{font-family:'Space Mono',monospace;font-size:22px;font-weight:700;color:var(--amber)}
+.machine-price-sub{font-size:11px;color:var(--muted);margin-top:2px}
+.machine-contact{font-size:11px;color:var(--jade);margin-top:8px;padding:8px 10px;background:var(--jade-pale);border-radius:8px}
+
+/* PROFIT CALCULATOR */
+.calc-wrap{background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:28px;margin-top:20px}
+.calc-title{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--deep);margin-bottom:20px}
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px}
+.form-group{display:flex;flex-direction:column;gap:6px}
+label{font-size:11px;font-weight:500;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+select,input[type=range]{width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:10px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--ink);background:#fff;outline:none;cursor:pointer}
+select:focus{border-color:var(--amber)}
+input[type=range]{padding:8px 0;-webkit-appearance:none;height:4px;background:rgba(212,134,42,0.2);border-radius:2px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--amber);cursor:pointer}
+.calc-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:20px}
+.result-card{background:var(--amber-pale);border-radius:10px;padding:14px;text-align:center}
+.result-card.green{background:var(--jade-pale)}
+.result-num{font-family:'Space Mono',monospace;font-size:20px;font-weight:700;color:var(--amber)}
+.result-card.green .result-num{color:var(--jade)}
+.result-label{font-size:10px;color:var(--muted);margin-top:3px}
+.breakdown-table{width:100%;font-size:12px;border-collapse:collapse}
+.breakdown-table tr{border-bottom:1px solid var(--border);display:flex;justify-content:space-between;padding:6px 0}
+.breakdown-table tr:last-child{border:none;font-weight:600;font-size:13px}
+.calc-note{font-size:11px;color:var(--muted);background:var(--amber-pale);padding:10px 14px;border-radius:8px;margin-top:14px;line-height:1.6}
+
+/* WASTE SECTION */
+.waste-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin-top:16px}
+.waste-card{border-radius:var(--r);padding:20px;border:1px solid var(--border);transition:.3s}
+.waste-card:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.waste-card.hard{background:linear-gradient(135deg,#FDF0ED,#fff);border-color:rgba(192,67,42,0.2)}
+.waste-card.easy{background:linear-gradient(135deg,#E8F7F1,#fff);border-color:rgba(42,122,90,0.2)}
+.waste-title{font-weight:600;font-size:14px;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.waste-card.hard .waste-title{color:var(--rust)}
+.waste-card.easy .waste-title{color:var(--jade)}
+.waste-card ul{padding-left:14px;margin-top:6px}
+.waste-card li{font-size:12px;color:var(--muted);line-height:1.7;margin-bottom:2px}
+
+/* GROWTH SECTION */
+.timeline{margin-top:24px;position:relative}
+.timeline::before{content:'';position:absolute;left:20px;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--amber),var(--jade));border-radius:2px}
+.timeline-item{display:flex;gap:20px;margin-bottom:24px;align-items:flex-start}
+.timeline-dot{width:40px;height:40px;border-radius:50%;background:var(--amber);display:flex;align-items:center;justify-content:center;font-family:'Space Mono',monospace;font-size:10px;font-weight:700;color:#fff;flex-shrink:0;position:relative;z-index:1}
+.timeline-dot.green{background:var(--jade)}
+.timeline-content{background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:16px 20px;flex:1;transition:.3s}
+.timeline-content:hover{box-shadow:var(--shadow)}
+.tl-phase{font-family:'Space Mono',monospace;font-size:9px;color:var(--amber);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px}
+.tl-phase.green{color:var(--jade)}
+.tl-title{font-weight:500;font-size:14px;color:var(--deep);margin-bottom:8px}
+.tl-metrics{display:flex;gap:20px;flex-wrap:wrap;font-size:12px}
+.tl-metric .val{font-family:'Space Mono',monospace;font-weight:700;color:var(--amber);font-size:14px}
+.tl-metric .lbl{color:var(--muted);font-size:10px;margin-top:1px}
+
+/* PARTS SECTION */
+.parts-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:16px}
+.part-card{background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:16px;transition:.3s}
+.part-card:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.part-name{font-weight:500;font-size:13px;color:var(--deep);margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.part-badge-critical{font-size:9px;background:var(--rust-pale);color:var(--rust);padding:2px 7px;border-radius:8px}
+.part-badge-moderate{font-size:9px;background:var(--amber-pale);color:var(--amber);padding:2px 7px;border-radius:8px}
+.part-price{font-family:'Space Mono',monospace;font-size:16px;font-weight:700;color:var(--amber);margin:6px 0}
+.part-detail{font-size:11px;color:var(--muted);line-height:1.6}
+.part-where{font-size:11px;color:var(--jade);margin-top:6px;padding:5px 8px;background:var(--jade-pale);border-radius:6px}
+
+/* ORGANIC FARMERS */
+.farmer-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin-top:16px}
+.farmer-card{background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:18px;position:relative;overflow:hidden;transition:.3s}
+.farmer-card::after{content:'🌿';position:absolute;right:14px;top:14px;font-size:22px;opacity:.4}
+.farmer-card:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.farmer-name{font-weight:500;font-size:14px;color:var(--deep);margin-bottom:4px}
+.farmer-loc{font-size:11px;color:var(--amber);font-family:'Space Mono',monospace;margin-bottom:8px}
+.farmer-desc{font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:8px}
+.farmer-contact{font-size:11px;color:var(--jade);background:var(--jade-pale);padding:6px 9px;border-radius:6px}
+
+/* FOOTER */
+footer{background:var(--deep);color:rgba(255,255,255,0.6);text-align:center;padding:40px 5vw;font-size:12px;line-height:1.8}
+footer .footer-logo{font-family:'Playfair Display',serif;font-size:24px;font-weight:900;color:var(--amber-light);margin-bottom:10px}
+footer a{color:var(--amber-light);text-decoration:none}
+footer .disclaimer{max-width:700px;margin:14px auto 0;font-size:11px;opacity:.6}
+
+/* FADE IN */
+.fade-in{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.fade-in.visible{opacity:1;transform:none}
+
+/* SMOOTHIE BOX */
+.smoothie-box{background:linear-gradient(135deg,var(--jade-pale),var(--amber-pale));border:1px solid rgba(42,122,90,0.2);border-radius:var(--r);padding:24px;margin-top:16px}
+.smoothie-verdict{background:#fff;border-radius:10px;padding:16px;margin-top:14px;border-left:4px solid var(--jade)}
+.smoothie-verdict p{font-size:13px;color:var(--ink);line-height:1.8}
+
+/* PINEAPPLE WARNING */
+.warning-box{background:linear-gradient(135deg,#FDF0ED,#fff);border:1.5px solid rgba(192,67,42,0.25);border-radius:var(--r);padding:20px;margin-top:14px}
+.warning-title{color:var(--rust);font-weight:600;font-size:14px;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+
+/* FLEX FOODS INFO */
+.flex-box{background:linear-gradient(135deg,var(--deep),#2D2416);border-radius:var(--r);padding:24px;color:#fff;margin-bottom:24px}
+.flex-box h3{font-family:'Playfair Display',serif;font-size:20px;color:var(--amber-light);margin-bottom:8px}
+.flex-box p{font-size:13px;color:rgba(255,255,255,0.7);line-height:1.7}
+.flex-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.flex-tag{font-size:10px;background:rgba(212,134,42,0.15);color:var(--amber-light);padding:3px 9px;border-radius:10px;border:1px solid rgba(212,134,42,0.2)}
+
+@media(max-width:600px){
+  .calc-grid{grid-template-columns:1fr}
+  .tl-metrics{flex-direction:column;gap:6px}
+  .timeline::before{left:16px}
+  .timeline-dot{width:32px;height:32px;font-size:9px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">Frost<span>Craft</span></div>
+    <div class="nav-links" id="navLinks">
+      <a href="#products">Products</a>
+      <a href="#seasons">Seasons</a>
+      <a href="#machines">Machines</a>
+      <a href="#profit">Profit</a>
+      <a href="#waste">Waste</a>
+      <a href="#smoothie">Smoothie</a>
+      <a href="#farmers">Farmers</a>
+      <a href="#spares">Spares</a>
+      <a href="#growth">Growth</a>
+    </div>
+    <div class="hamburger" id="ham" onclick="document.getElementById('navLinks').classList.toggle('open')">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div>
+      <div class="hero-tag">Complete Business Guide 2026</div>
+      <h1 class="hero-title">Freeze-Dried<br><em>Fruits & Herbs</em><br>Business Guide</h1>
+      <p class="hero-sub">Your complete 360° blueprint for a home-based freeze-dried food business in Tamil Nadu — from raw sourcing to net profit calculation, machines, waste conversion, and 10-year growth projection.</p>
+      <div class="hero-btns">
+        <a href="#profit" class="btn-primary">Calculate My Profit →</a>
+        <a href="#machines" class="btn-outline">View Machines</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-card fade-in">
+        <div class="stat-num">₹4.5L–8L</div>
+        <div class="stat-label">Strawberry sell price/kg FD</div>
+        <div class="stat-sub">↑ Highest margin product</div>
+      </div>
+      <div class="stat-card fade-in">
+        <div class="stat-num">$10B</div>
+        <div class="stat-label">Global FD market 2026</div>
+        <div class="stat-sub">↑ Growing 7.7% yearly</div>
+      </div>
+      <div class="stat-card fade-in">
+        <div class="stat-num">₹35–55K</div>
+        <div class="stat-label">Net profit/month (home scale)</div>
+        <div class="stat-sub">↑ Including waste income</div>
+      </div>
+      <div class="stat-card fade-in">
+        <div class="stat-num">12–18 mo</div>
+        <div class="stat-label">Product shelf life</div>
+        <div class="stat-sub">↑ No refrigeration needed</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- FLEX FOODS REFERENCE -->
+<section style="padding-bottom:20px">
+  <div class="flex-box">
+    <h3>Reference: Flex Foods Ltd. Product Catalogue</h3>
+    <p>This guide is built on the Flex Foods Ltd. product catalogue covering 60+ products across Herbs, Vegetables, Fruits, Nutraceuticals, and Organic categories — all processed via Freeze-Dried, IQF, Air-Dried, and Canned technologies. Products available in powdered form via in-house milling facility.</p>
+    <div class="flex-tags">
+      <span class="flex-tag">25 Herbs</span><span class="flex-tag">21 Vegetables</span><span class="flex-tag">10 Fruits</span><span class="flex-tag">5 Nutraceuticals</span><span class="flex-tag">Organic Range</span><span class="flex-tag">Freeze-Dried Powder</span>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS SECTION -->
+<section id="products" class="fade-in">
+  <div class="section-tag">01 — Product Intelligence</div>
+  <h2 class="section-title">All Products Ranked by<br>Profit & Demand</h2>
+  <p class="section-sub">Every item from the Flex Foods catalogue ordered by margin potential and consumer demand. Avocado and Gooseberry (Amla) added to the list.</p>
+
+  <div class="tab-group">
+    <button class="tab-btn active" onclick="switchTab('prod','tier1',this)">⭐ Tier 1 — Start Here</button>
+    <button class="tab-btn" onclick="switchTab('prod','tier2',this)">🟡 Tier 2 — Add Later</button>
+    <button class="tab-btn" onclick="switchTab('prod','tier3',this)">🔵 Tier 3 — Scale Up</button>
+    <button class="tab-btn" onclick="switchTab('prod','herbs',this)">🌿 Herbs (Export)</button>
+  </div>
+
+  <div id="prod-tier1" class="tab-panel active">
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Product</th><th>Category</th><th>Buy price/kg (TN)</th><th>FD sell price/kg</th><th>Est. margin</th><th>Why buy this</th><th>Best for</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td><strong>Strawberry</strong></td><td><span class="tier-badge t1">Fruit</span></td><td>₹150–250</td><td>₹6,000–8,000</td><td><span class="profit-val">~72%</span><div class="margin-bar"><div class="margin-fill" style="width:72%"></div></div></td><td>Highest FD value, Nilgiris seasonal</td><td>D2C snack, nutraceutical</td></tr>
+          <tr><td>2</td><td><strong>Amla / Gooseberry</strong></td><td><span class="tier-badge t1">Nutra</span></td><td>₹35–50</td><td>₹4,000–6,000</td><td><span class="profit-val">~70%</span><div class="margin-bar"><div class="margin-fill" style="width:70%"></div></div></td><td>Ayurvedic boom, Vit C powder demand</td><td>Powder, capsules, export</td></tr>
+          <tr><td>3</td><td><strong>Avocado</strong></td><td><span class="tier-badge t1">Fruit+</span></td><td>₹180–250</td><td>₹5,000–7,000</td><td><span class="profit-val">~65%</span><div class="margin-bar"><div class="margin-fill" style="width:65%"></div></div></td><td>Keto/superfood, low TN competition</td><td>Keto snack, export</td></tr>
+          <tr><td>4</td><td><strong>Mango</strong></td><td><span class="tier-badge t1">Fruit</span></td><td>₹80–120</td><td>₹4,500–5,500</td><td><span class="profit-val">~62%</span><div class="margin-bar"><div class="margin-fill" style="width:62%"></div></div></td><td>GI tag, abundant in TN, year-round demand</td><td>Snack, powder, smoothie</td></tr>
+          <tr><td>5</td><td><strong>Ginger (nutraceutical)</strong></td><td><span class="tier-badge t1">Nutra</span></td><td>₹80–120</td><td>₹3,000–5,000</td><td><span class="profit-val">~60%</span><div class="margin-bar"><div class="margin-fill" style="width:60%"></div></div></td><td>Pharmaceutical B2B demand</td><td>Pharma, tea, powder</td></tr>
+          <tr><td>6</td><td><strong>Garlic (nutraceutical)</strong></td><td><span class="tier-badge t1">Nutra/Veg</span></td><td>₹120–150</td><td>₹3,500–5,000</td><td><span class="profit-val">~58%</span><div class="margin-bar"><div class="margin-fill" style="width:58%"></div></div></td><td>Huge B2B food industry demand</td><td>Food industry, pharma</td></tr>
+          <tr><td>7</td><td><strong>Curry Leaves</strong></td><td><span class="tier-badge t1">Herb/Veg</span></td><td>₹25–40</td><td>₹2,500–4,000</td><td><span class="profit-val">~58%</span><div class="margin-bar"><div class="margin-fill" style="width:58%"></div></div></td><td>Unique TN product — NRI/export gold</td><td>NRI export, culinary</td></tr>
+          <tr><td>8</td><td><strong>Chamomile</strong></td><td><span class="tier-badge t1">Nutra</span></td><td>₹500–800</td><td>₹8,000–12,000</td><td><span class="profit-val">~58%</span><div class="margin-bar"><div class="margin-fill" style="width:58%"></div></div></td><td>Export + pharma + premium tea</td><td>Export, pharma, tea</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div id="prod-tier2" class="tab-panel">
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Product</th><th>Category</th><th>Buy price/kg</th><th>FD sell price/kg</th><th>Margin</th><th>Best channel</th></tr></thead>
+        <tbody>
+          <tr><td>9</td><td>Jackfruit</td><td><span class="tier-badge t2">Fruit</span></td><td>₹85</td><td>₹4,000–5,000</td><td><span class="profit-val">~55%</span><div class="margin-bar"><div class="margin-fill" style="width:55%"></div></div></td><td>D2C snack, NRI export</td></tr>
+          <tr><td>10</td><td>Mint</td><td><span class="tier-badge t2">Herb</span></td><td>₹60–80</td><td>₹3,000–4,500</td><td><span class="profit-val">~54%</span><div class="margin-bar"><div class="margin-fill" style="width:54%"></div></div></td><td>Restaurants, culinary export</td></tr>
+          <tr><td>11</td><td>Spinach</td><td><span class="tier-badge t2">Veg</span></td><td>₹30–45</td><td>₹2,500–4,000</td><td><span class="profit-val">~52%</span><div class="margin-bar"><div class="margin-fill" style="width:52%"></div></div></td><td>Baby food, smoothie powder</td></tr>
+          <tr><td>12</td><td>Pineapple</td><td><span class="tier-badge t2">Fruit</span></td><td>₹45</td><td>₹3,000–4,500</td><td><span class="profit-val">~50%</span><div class="margin-bar"><div class="margin-fill" style="width:50%"></div></div></td><td>Snack packs, smoothie</td></tr>
+          <tr><td>13</td><td>Banana</td><td><span class="tier-badge t2">Fruit</span></td><td>₹45</td><td>₹2,800–3,500</td><td><span class="profit-val">~48%</span><div class="margin-bar"><div class="margin-fill" style="width:48%"></div></div></td><td>Baby food, snack, powder</td></tr>
+          <tr><td>14</td><td>Papaya</td><td><span class="tier-badge t2">Fruit</span></td><td>₹34</td><td>₹2,500–3,500</td><td><span class="profit-val">~48%</span><div class="margin-bar"><div class="margin-fill" style="width:48%"></div></div></td><td>Digestive snack, year-round</td></tr>
+          <tr><td>15</td><td>Guava</td><td><span class="tier-badge t2">Fruit</span></td><td>₹48</td><td>₹2,500–3,200</td><td><span class="profit-val">~47%</span><div class="margin-bar"><div class="margin-fill" style="width:47%"></div></div></td><td>Immune boost snack</td></tr>
+          <tr><td>16</td><td>Coconut</td><td><span class="tier-badge t2">Fruit</span></td><td>₹30–40</td><td>₹2,500–4,000</td><td><span class="profit-val">~47%</span><div class="margin-bar"><div class="margin-fill" style="width:47%"></div></div></td><td>Keto diet, health foods</td></tr>
+          <tr><td>17</td><td>Broccoli</td><td><span class="tier-badge t2">Veg</span></td><td>₹60–90</td><td>₹2,500–3,500</td><td><span class="profit-val">~45%</span><div class="margin-bar"><div class="margin-fill" style="width:45%"></div></div></td><td>Health stores, export</td></tr>
+          <tr><td>18</td><td>Carrot (Ooty)</td><td><span class="tier-badge t2">Veg</span></td><td>₹30–45</td><td>₹1,800–2,500</td><td><span class="profit-val">~43%</span><div class="margin-bar"><div class="margin-fill" style="width:43%"></div></div></td><td>Baby food, restaurants</td></tr>
+          <tr><td>19</td><td>Mushroom</td><td><span class="tier-badge t2">Veg</span></td><td>₹100–150</td><td>₹2,500–4,000</td><td><span class="profit-val">~42%</span><div class="margin-bar"><div class="margin-fill" style="width:42%"></div></div></td><td>Restaurants, B2B food</td></tr>
+          <tr><td>20</td><td>Ladies Finger / Okra</td><td><span class="tier-badge t2">Veg</span></td><td>₹45</td><td>₹2,000–2,800</td><td><span class="profit-val">~40%</span><div class="margin-bar"><div class="margin-fill" style="width:40%"></div></div></td><td>Export, diabetic snack</td></tr>
+          <tr><td>21</td><td>Apple</td><td><span class="tier-badge t2">Fruit</span></td><td>₹135–170</td><td>₹2,800–4,000</td><td><span class="profit-val">~42%</span><div class="margin-bar"><div class="margin-fill" style="width:42%"></div></div></td><td>Premium D2C snack</td></tr>
+          <tr><td>22</td><td>Grapes</td><td><span class="tier-badge t2">Fruit</span></td><td>₹110–115</td><td>₹2,800–3,500</td><td><span class="profit-val">~40%</span><div class="margin-bar"><div class="margin-fill" style="width:40%"></div></div></td><td>Snack, export</td></tr>
+          <tr><td>23</td><td>Sapota / Chikoo</td><td><span class="tier-badge t2">Fruit</span></td><td>₹46</td><td>₹2,000–3,000</td><td><span class="profit-val">~38%</span><div class="margin-bar"><div class="margin-fill" style="width:38%"></div></div></td><td>Niche D2C snack</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div id="prod-tier3" class="tab-panel">
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Product</th><th>Category</th><th>Buy price/kg</th><th>FD sell price/kg</th><th>Margin</th><th>Best channel</th></tr></thead>
+        <tbody>
+          <tr><td>24</td><td>Green Peas</td><td><span class="tier-badge t3">Veg</span></td><td>₹60–90</td><td>₹2,000–3,000</td><td><span class="profit-val">~38%</span><div class="margin-bar"><div class="margin-fill" style="width:38%"></div></div></td><td>Restaurants, instant food</td></tr>
+          <tr><td>25</td><td>Baby Corn</td><td><span class="tier-badge t3">Veg</span></td><td>₹60–80</td><td>₹2,000–3,000</td><td><span class="profit-val">~38%</span><div class="margin-bar"><div class="margin-fill" style="width:38%"></div></div></td><td>Hotels, restaurants</td></tr>
+          <tr><td>26</td><td>Red / White Onion</td><td><span class="tier-badge t3">Veg</span></td><td>₹20–26</td><td>₹1,500–2,200</td><td><span class="profit-val">~35%</span><div class="margin-bar"><div class="margin-fill" style="width:35%"></div></div></td><td>Food industry B2B bulk</td></tr>
+          <tr><td>27</td><td>Sweet Corn</td><td><span class="tier-badge t3">Veg</span></td><td>₹30–50</td><td>₹1,500–2,500</td><td><span class="profit-val">~35%</span><div class="margin-bar"><div class="margin-fill" style="width:35%"></div></div></td><td>Snacks, restaurants</td></tr>
+          <tr><td>28</td><td>Potato</td><td><span class="tier-badge t3">Veg</span></td><td>₹25–40</td><td>₹1,200–1,800</td><td><span class="profit-val">~32%</span><div class="margin-bar"><div class="margin-fill" style="width:32%"></div></div></td><td>Instant food, noodles</td></tr>
+          <tr><td>29</td><td>Cabbage</td><td><span class="tier-badge t3">Veg</span></td><td>₹20–35</td><td>₹1,200–1,800</td><td><span class="profit-val">~30%</span><div class="margin-bar"><div class="margin-fill" style="width:30%"></div></div></td><td>Export, B2B food</td></tr>
+          <tr><td>30</td><td>Pumpkin</td><td><span class="tier-badge t3">Veg</span></td><td>₹25–40</td><td>₹1,500–2,200</td><td><span class="profit-val">~32%</span><div class="margin-bar"><div class="margin-fill" style="width:32%"></div></div></td><td>Functional food, export</td></tr>
+          <tr><td>31</td><td>Spring Onion</td><td><span class="tier-badge t3">Veg</span></td><td>₹25–40</td><td>₹1,500–2,200</td><td><span class="profit-val">~33%</span><div class="margin-bar"><div class="margin-fill" style="width:33%"></div></div></td><td>Restaurants, culinary</td></tr>
+          <tr><td>32</td><td>Green Peppercorn</td><td><span class="tier-badge t3">Nutra</span></td><td>₹400–600</td><td>₹4,000–6,000</td><td><span class="profit-val">~45%</span><div class="margin-bar"><div class="margin-fill" style="width:45%"></div></div></td><td>Premium culinary, export</td></tr>
+          <tr><td>33</td><td>French Beans</td><td><span class="tier-badge t3">Veg</span></td><td>₹60–80</td><td>₹1,800–2,500</td><td><span class="profit-val">~35%</span><div class="margin-bar"><div class="margin-fill" style="width:35%"></div></div></td><td>Hotels, export</td></tr>
+          <tr><td>34</td><td>Cauliflower</td><td><span class="tier-badge t3">Veg</span></td><td>₹25–45</td><td>₹1,500–2,000</td><td><span class="profit-val">~32%</span><div class="margin-bar"><div class="margin-fill" style="width:32%"></div></div></td><td>Restaurants, export</td></tr>
+          <tr><td>35</td><td>Green Capsicum</td><td><span class="tier-badge t3">Veg</span></td><td>₹40–70</td><td>₹1,500–2,200</td><td><span class="profit-val">~33%</span><div class="margin-bar"><div class="margin-fill" style="width:33%"></div></div></td><td>Food industry</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div id="prod-herbs" class="tab-panel">
+    <p style="font-size:13px;color:var(--muted);margin-bottom:14px;background:var(--amber-pale);padding:12px;border-radius:10px;"><strong>Note:</strong> Herbs have the highest margin potential (55–70%) because they are lightweight, concentrated in flavor, and in strong B2B demand from restaurants, tea brands, pharma, and culinary export markets.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Herb</th><th>FD Available?</th><th>Buy price/kg (fresh)</th><th>FD sell price/kg</th><th>Margin</th><th>Key buyers</th><th>Peak season</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Basil / Thai Basil</strong></td><td>✅ Yes</td><td>₹80–120</td><td>₹4,000–6,000</td><td><span class="profit-val">~65%</span></td><td>Restaurants, culinary export</td><td>Year-round</td></tr>
+          <tr><td><strong>Coriander / Cilantro</strong></td><td>✅ Yes</td><td>₹40–70</td><td>₹2,500–4,000</td><td><span class="profit-val">~62%</span></td><td>Culinary, spice industry</td><td>Oct–Mar</td></tr>
+          <tr><td><strong>Mint</strong></td><td>✅ Yes</td><td>₹60–80</td><td>₹3,000–4,500</td><td><span class="profit-val">~60%</span></td><td>Tea, culinary, pharma</td><td>Year-round</td></tr>
+          <tr><td><strong>Curry Leaves</strong></td><td>✅ Yes</td><td>₹25–40</td><td>₹2,500–4,000</td><td><span class="profit-val">~58%</span></td><td>NRI export, UK/AU Indians</td><td>Year-round</td></tr>
+          <tr><td><strong>Rosemary</strong></td><td>✅ Yes</td><td>₹150–250</td><td>₹5,000–7,000</td><td><span class="profit-val">~60%</span></td><td>Culinary export, Europe</td><td>Oct–Feb</td></tr>
+          <tr><td><strong>Thyme</strong></td><td>✅ Yes</td><td>₹150–200</td><td>₹5,000–7,000</td><td><span class="profit-val">~60%</span></td><td>Culinary export, hotels</td><td>Oct–Feb</td></tr>
+          <tr><td><strong>Oregano</strong></td><td>✅ Yes</td><td>₹150–250</td><td>₹4,500–6,000</td><td><span class="profit-val">~58%</span></td><td>Pizza chains, culinary</td><td>Oct–Feb</td></tr>
+          <tr><td><strong>Parsley</strong></td><td>✅ Yes</td><td>₹100–150</td><td>₹3,500–5,000</td><td><span class="profit-val">~56%</span></td><td>Culinary, hospitality</td><td>Nov–Mar</td></tr>
+          <tr><td><strong>Lemon Grass</strong></td><td>✅ Yes</td><td>₹40–60</td><td>₹2,000–3,500</td><td><span class="profit-val">~55%</span></td><td>Tea, pharma, spa industry</td><td>Year-round</td></tr>
+          <tr><td><strong>Dill / Fennel</strong></td><td>✅ Yes</td><td>₹60–100</td><td>₹3,000–4,500</td><td><span class="profit-val">~55%</span></td><td>Culinary export, condiments</td><td>Oct–Mar</td></tr>
+          <tr><td><strong>Fenugreek</strong></td><td>IQF/Air Dried</td><td>₹30–50</td><td>₹1,800–3,000</td><td><span class="profit-val">~52%</span></td><td>Indian culinary, pharma</td><td>Nov–Feb</td></tr>
+          <tr><td>Sage / Marjoram / Savory</td><td>✅ Yes</td><td>₹150–250</td><td>₹5,000–7,000</td><td><span class="profit-val">~60%</span></td><td>European culinary export</td><td>Oct–Feb</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SEASONS & LOCATIONS -->
+<section id="seasons" class="fade-in">
+  <div class="section-tag">02 — Sourcing Intelligence</div>
+  <h2 class="section-title">Peak Season Calendar &<br>Exact Buying Locations</h2>
+  <p class="section-sub">Buy at peak season = 30–50% cheaper raw material. Bulk buy and IQF freeze for year-round processing.</p>
+
+  <div class="tab-group">
+    <button class="tab-btn active" onclick="switchTab('seas','fruits',this)">Fruits</button>
+    <button class="tab-btn" onclick="switchTab('seas','vegs',this)">Vegetables</button>
+    <button class="tab-btn" onclick="switchTab('seas','herbseas',this)">Herbs</button>
+    <button class="tab-btn" onclick="switchTab('seas','markets',this)">Key Markets</button>
+  </div>
+
+  <div id="seas-fruits" class="tab-panel active">
+    <div class="season-grid">
+      <div class="season-card"><div class="sc-name">🥭 Mango</div><div class="sc-season">Peak: Apr–Jul | Buy: May–Jun</div><div class="sc-price">₹40–80/kg at peak (normally ₹100–120)</div><div class="sc-location">Krishnagiri, Salem, Koyambedu APMC Chennai</div><div class="sc-tip">Tip: Buy 100+ kg in May. Peel & freeze pulp in ziplock bags. Process year-round.</div></div>
+      <div class="season-card"><div class="sc-name">🍓 Strawberry</div><div class="sc-season">Peak: Dec–Mar | Buy: Jan–Feb</div><div class="sc-price">₹150–200/kg at peak (off-season ₹300+)</div><div class="sc-location">Kodaikanal, Ooty, Kotagiri, Coonoor (Nilgiris)</div><div class="sc-tip">Tip: IQF freeze entire Jan batch. Sell FD strawberry all year at premium price.</div></div>
+      <div class="season-card"><div class="sc-name">🍍 Pineapple</div><div class="sc-season">Peak: May–Aug | Buy: Jun–Jul</div><div class="sc-price">₹25–35/kg at peak (normally ₹45–55)</div><div class="sc-location">Thanjavur, Tiruvarur, Nagapattinam mandis</div><div class="sc-tip">Tip: Buy whole fruit in bulk. Peel, core, freeze segments immediately.</div></div>
+      <div class="season-card"><div class="sc-name">🟡 Jackfruit</div><div class="sc-season">Peak: Apr–Aug | Buy: May–Jun</div><div class="sc-price">₹50–70/kg at peak (normally ₹85)</div><div class="sc-location">Salem, Coimbatore, Erode, Tirunelveli</div><div class="sc-tip">Tip: Extract pods on-site from farmer, freeze immediately. 55% of fruit is waste.</div></div>
+      <div class="season-card"><div class="sc-name">🍌 Banana</div><div class="sc-season">Year-round | Cheapest: Monsoon (Jul–Sep)</div><div class="sc-price">₹25–35/kg at monsoon (normally ₹45)</div><div class="sc-location">Theni, Madurai, Dindigul (Karpooravalli GI)</div><div class="sc-tip">Tip: Karpooravalli variety has GI tag — premium positioning for export packs.</div></div>
+      <div class="season-card"><div class="sc-name">🍐 Guava</div><div class="sc-season">Apr–May & Oct–Nov | Buy both seasons</div><div class="sc-price">₹30–40/kg at peak (normally ₹48–55)</div><div class="sc-location">Madurai, Salem, Dindigul, Tirupur</div><div class="sc-tip">Tip: Two crops per year — process both. High Vitamin C content is strong marketing.</div></div>
+      <div class="season-card"><div class="sc-name">🥑 Avocado</div><div class="sc-season">Peak: Oct–Jan | Buy: Nov–Dec</div><div class="sc-price">₹150–180/kg at peak (normally ₹200+)</div><div class="sc-location">Nilgiris, Kodaikanal, Yercaud (Salem)</div><div class="sc-tip">Tip: Freeze pulp same day. Avocado oxidizes quickly — work fast.</div></div>
+      <div class="season-card"><div class="sc-name">🫐 Amla / Gooseberry</div><div class="sc-season">Peak: Oct–Feb | Buy: Dec–Jan</div><div class="sc-price">₹30–50/kg at peak (off-season ₹80+)</div><div class="sc-location">Dharmapuri, Krishnagiri, Salem, Namakkal</div><div class="sc-tip">Tip: FD fresh amla immediately for maximum Vitamin C retention (largest benefit).</div></div>
+      <div class="season-card"><div class="sc-name">🍎 Apple</div><div class="sc-season">Peak: Aug–Nov | Cold storage year-round</div><div class="sc-price">₹135–170/kg (cold storage available)</div><div class="sc-location">Himachal Pradesh sourced via Chennai cold store</div><div class="sc-tip">Tip: Buy from cold storage suppliers in Chennai. Simla/Washington premium grade only.</div></div>
+      <div class="season-card"><div class="sc-name">🍇 Grapes</div><div class="sc-season">Peak: Dec–Apr | Buy: Feb–Mar</div><div class="sc-price">₹80–100/kg at peak (normally ₹110–115)</div><div class="sc-location">Theni, Dindigul (black seedless), Nashik (via cold chain)</div><div class="sc-tip">Tip: FD seedless black grapes = premium export snack. Unique color and taste.</div></div>
+      <div class="season-card"><div class="sc-name">🍈 Papaya</div><div class="sc-season">Year-round | Cheapest: Apr–Jun</div><div class="sc-price">₹20–28/kg at peak (normally ₹34)</div><div class="sc-location">Theni, Dindigul, Koyambedu APMC</div><div class="sc-tip">Tip: Good starter product. Always available. Digestive enzyme (papain) is selling point.</div></div>
+      <div class="season-card"><div class="sc-name">🥥 Coconut</div><div class="sc-season">Year-round | Cheapest: Oct–Dec</div><div class="sc-price">₹15–20/coconut at peak</div><div class="sc-location">Pollachi, Thanjavur, Tirunelveli</div><div class="sc-tip">Tip: Use tender coconut flesh (not copra). Keto diet market drives demand.</div></div>
+    </div>
+  </div>
+
+  <div id="seas-vegs" class="tab-panel">
+    <div class="season-grid">
+      <div class="season-card"><div class="sc-name">🧅 Red / White Onion</div><div class="sc-season">Peak: Dec–Apr | Buy: Jan–Mar</div><div class="sc-price">₹10–18/kg at peak (normally ₹22–26)</div><div class="sc-location">Erode, Coimbatore, Koyambedu APMC</div><div class="sc-tip">Tip: Mass buy in January. 9–11 kg fresh = 1 kg FD. Sell to food industry in bulk.</div></div>
+      <div class="season-card"><div class="sc-name">🥦 Broccoli</div><div class="sc-season">Peak: Nov–Mar | Buy: Dec–Jan</div><div class="sc-price">₹40–60/kg at peak (off-season ₹90+)</div><div class="sc-location">Nilgiris, Kodaikanal, Hosur, Ooty</div><div class="sc-tip">Tip: Ooty broccoli is premium quality. Export buyers pay premium for Nilgiris sourced.</div></div>
+      <div class="season-card"><div class="sc-name">🥕 Carrot (Ooty)</div><div class="sc-season">Peak: Oct–Mar | Buy: Nov–Jan</div><div class="sc-price">₹20–35/kg at peak (normally ₹40–45)</div><div class="sc-location">Nilgiris (Ooty, Coonoor), Kodaikanal</div><div class="sc-tip">Tip: Ooty carrot = premium variety. Use in baby food segment for high-margin retail.</div></div>
+      <div class="season-card"><div class="sc-name">🟢 Ladies Finger</div><div class="sc-season">Peak: Mar–Jun | Buy: Apr–May</div><div class="sc-price">₹25–35/kg at peak (normally ₹45)</div><div class="sc-location">Thanjavur, Salem, Madurai APMC</div><div class="sc-tip">Tip: Young tender pods only. FD okra is popular as diabetic-friendly crispy snack.</div></div>
+      <div class="season-card"><div class="sc-name">🍄 Mushroom</div><div class="sc-season">Year-round (farm grown) | Best: Monsoon</div><div class="sc-price">₹80–120/kg (oyster variety)</div><div class="sc-location">Mettupalayam, Coimbatore, Hosur farms</div><div class="sc-tip">Tip: Partner with oyster mushroom farms near Coimbatore for consistent supply.</div></div>
+      <div class="season-card"><div class="sc-name">🌽 Sweet Corn / Baby Corn</div><div class="sc-season">Mar–Sep | Buy: Apr–Jun</div><div class="sc-price">₹30–50/kg at peak</div><div class="sc-location">Theni, Dindigul, Coimbatore</div><div class="sc-tip">Tip: Partner with corn farms for fresh harvest. Process within 6 hours of picking.</div></div>
+      <div class="season-card"><div class="sc-name">🫑 Green Peas</div><div class="sc-season">Nov–Mar | Buy: Dec–Jan</div><div class="sc-price">₹60–80/kg at peak (off-season ₹90+)</div><div class="sc-location">Coimbatore, Nilgiris, Ooty</div><div class="sc-tip">Tip: IQF available from wholesalers. Used widely in ready meals — B2B opportunity.</div></div>
+      <div class="season-card"><div class="sc-name">🧄 Garlic</div><div class="sc-season">Peak: Mar–May | Buy: Apr</div><div class="sc-price">₹80–100/kg at peak (off-season ₹120+)</div><div class="sc-location">Madurai, Dindigul, Ooty markets</div><div class="sc-tip">Tip: FD garlic flakes command huge B2B demand. Sell to food manufacturers in Chennai.</div></div>
+      <div class="season-card"><div class="sc-name">🫚 Ginger</div><div class="sc-season">Peak: Dec–Mar | Buy: Jan–Feb</div><div class="sc-price">₹60–80/kg at peak (off-season ₹100+)</div><td>Erode, Theni, Nilgiris, Wayanad (Kerala)</div><div class="sc-tip">Tip: Must use fresh ginger for FD — not dried. Nutraceutical buyers need FD ginger.</div></div>
+      <div class="season-card"><div class="sc-name">🥬 Spinach / Kale</div><div class="sc-season">Oct–Mar | Buy: Nov–Jan</div><div class="sc-price">₹20–35/kg at peak</div><div class="sc-location">Nilgiris, Coimbatore, Hosur</div><div class="sc-tip">Tip: Baby food companies buy FD spinach in bulk. Approach Nestle/HUL suppliers.</div></div>
+    </div>
+  </div>
+
+  <div id="seas-herbseas" class="tab-panel">
+    <div class="season-grid">
+      <div class="season-card"><div class="sc-name">🌿 Curry Leaves</div><div class="sc-season">Year-round | Buy all year</div><div class="sc-price">₹25–30/kg (monsoon cheapest)</div><div class="sc-location">Tirunelveli, Madurai, Kancheepuram farms</div><div class="sc-tip">Tip: NRI export champion. UK, Australia, US diaspora pays premium. Very unique to TN.</div></div>
+      <div class="season-card"><div class="sc-name">🌱 Mint</div><div class="sc-season">Year-round | Cheapest: Monsoon</div><div class="sc-price">₹40–60/kg (monsoon) to ₹80/kg (summer)</div><div class="sc-location">Periyakulam, Theni, Salem farms</div><div class="sc-tip">Tip: FD mint retains color and aroma better than air dried. Restaurant premium quality.</div></div>
+      <div class="season-card"><div class="sc-name">🫚 Lemon Grass</div><div class="sc-season">Year-round | Best: Monsoon</div><div class="sc-price">₹40–60/kg</div><div class="sc-location">Marayoor (Idukki), Valparai, Theni</div><div class="sc-tip">Tip: Sell to spa industry and tea brands. Essential oil market also uses FD lemon grass.</div></div>
+      <div class="season-card"><div class="sc-name">🌾 Fenugreek</div><div class="sc-season">Nov–Feb | Buy: Dec–Jan</div><div class="sc-price">₹30–50/kg</div><div class="sc-location">Salem, Erode, Madurai (leaves); Rajasthan for seeds</div><div class="sc-tip">Tip: FD fenugreek leaves (methi) for ready meal companies. High demand from North India.</div></div>
+      <div class="season-card"><div class="sc-name">🌸 Coriander / Dill / Basil</div><div class="sc-season">Oct–Mar | Buy: Nov–Jan</div><div class="sc-price">₹40–80/kg</div><div class="sc-location">Coimbatore, Salem, Nilgiris farms</div><div class="sc-tip">Tip: Supply to European cuisine restaurants in Chennai. High-value culinary FD herbs.</div></div>
+      <div class="season-card"><div class="sc-name">🪴 Rosemary / Thyme / Oregano</div><div class="sc-season">Oct–Feb | Best: Nov–Jan</div><div class="sc-price">₹150–250/kg</div><div class="sc-location">Nilgiris (Ooty/Kotagiri), Kodaikanal</div><div class="sc-tip">Tip: Export to Europe and Middle East. Pizza chains in India buy FD oregano in bulk.</div></div>
+    </div>
+  </div>
+
+  <div id="seas-markets" class="tab-panel">
+    <div class="info-grid">
+      <div class="info-card"><div class="info-icon">🏬</div><h4>Koyambedu APMC Market — Chennai</h4><p>Asia's largest fruit and vegetable market. Open 24 hours. All fruits and vegetables available in bulk. Perfect for weekly sourcing runs. Platform near Koyambedu bus stand.</p><div style="margin-top:8px"><span class="pill pill-g">24 hrs</span><span class="pill pill-a">Mango</span><span class="pill pill-a">Pineapple</span><span class="pill pill-a">Banana</span></div></div>
+      <div class="info-card"><div class="info-icon">🏔️</div><h4>Nilgiris — Ooty / Kotagiri / Coonoor</h4><p>Best for: Strawberry, Avocado, Broccoli, Carrot, Herbs (Rosemary, Thyme), Mushroom. Visit directly in Dec–Jan for strawberry season. Partner with Thuadai Organic Farm.</p><div style="margin-top:8px"><span class="pill pill-g">Organic available</span><span class="pill pill-a">Seasonal</span></div></div>
+      <div class="info-card"><div class="info-icon">🏘️</div><h4>Kodaikanal / Palani Hills</h4><p>Best for: Strawberry (Jan–Feb), Avocado (Nov–Dec), Hill banana, seasonal vegetables. CV Organic Farms is here. Altitude ensures better quality, richer flavor.</p><div style="margin-top:8px"><span class="pill pill-g">Organic farms</span><span class="pill pill-a">Premium quality</span></div></div>
+      <div class="info-card"><div class="info-icon">🌾</div><h4>Krishnagiri / Salem / Dharmapuri</h4><p>Best for: Mango (May–July), Amla (Dec–Jan), Guava (Apr–May), Turmeric. Direct from farms possible — Krishnagiri is India's largest mango trading hub.</p><div style="margin-top:8px"><span class="pill pill-a">Mango hub</span><span class="pill pill-g">Amla surplus</span></div></div>
+      <div class="info-card"><div class="info-icon">🌴</div><h4>Theni / Madurai / Dindigul</h4><p>Best for: Banana (Karpooravalli GI), Papaya, Ginger, Guava. Direct farmer purchase possible from Theni banana farms — negotiate weekly supply contracts.</p><div style="margin-top:8px"><span class="pill pill-g">GI Banana</span><span class="pill pill-a">Papaya</span></div></div>
+      <div class="info-card"><div class="info-icon">🌊</div><h4>Thanjavur / Tiruvarur / Nagapattinam</h4><p>Best for: Pineapple (Jun–Aug), Onion, Sweet Corn, Baby Corn, Ladies Finger. Thanjavur is the rice bowl but also a key pineapple belt in South TN.</p><div style="margin-top:8px"><span class="pill pill-a">Pineapple hub</span><span class="pill pill-a">Onion</span></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- MACHINES -->
+<section id="machines" class="fade-in">
+  <div class="section-tag">03 — Equipment</div>
+  <h2 class="section-title">Freeze Dryer Machines<br>& Suppliers</h2>
+  <p class="section-sub">Verified suppliers including Tamil Nadu-based companies. For 11 kg batch home business, budget ₹3–5 lakh. Compare specifications before ordering.</p>
+
+  <div class="machine-grid">
+    <div class="machine-card">
+      <div class="machine-header">
+        <div class="machine-name">Optimus X Tech</div>
+        <div class="machine-badge">COIMBATORE, TN</div>
+      </div>
+      <div class="machine-body">
+        <div class="machine-price"><div class="machine-price-num">₹2.5–6L</div><div class="machine-price-sub">Freeze Dryer + Processing Line</div></div>
+        <div class="spec-row"><span class="spec-label">Location</span><span class="spec-val">Coimbatore, Tamil Nadu</span></div>
+        <div class="spec-row"><span class="spec-label">Products</span><span class="spec-val">Freeze Dryers, Washers, Dryers, Graders</span></div>
+        <div class="spec-row"><span class="spec-label">Capacity</span><span class="spec-val">Small to commercial batches</span></div>
+        <div class="spec-row"><span class="spec-label">Contact</span><span class="spec-val">optimusxtech.in (IndiaMART)</span></div>
+        <div class="spec-row"><span class="spec-label">Advantage</span><span class="spec-val">Nearest to Coimbatore — same day service</span></div>
+        <div class="machine-contact">🏆 BEST CHOICE for you — based in Coimbatore. Also supplies vegetable washers, tray dryers for peel business.</div>
+      </div>
+    </div>
+
+    <div class="machine-card">
+      <div class="machine-header">
+        <div class="machine-name">Esquire Biotech</div>
+        <div class="machine-badge">CHENNAI, TN</div>
+      </div>
+      <div class="machine-body">
+        <div class="machine-price"><div class="machine-price-num">₹1–3L</div><div class="machine-price-sub">EBT10 Model (10 kg/batch)</div></div>
+        <div class="spec-row"><span class="spec-label">Model</span><span class="spec-val">EBT-10 / EBT-12N</span></div>
+        <div class="spec-row"><span class="spec-label">Capacity</span><span class="spec-val">10 kg/batch input</span></div>
+        <div class="spec-row"><span class="spec-label">Plate Temp</span><span class="spec-val">-50°C to -60°C</span></div>
+        <div class="spec-row"><span class="spec-label">Vacuum</span><span class="spec-val">< 3 Pa level</span></div>
+        <div class="spec-row"><span class="spec-label">Location</span><span class="spec-val">Mugalivakkam, Chennai 600125</span></div>
+        <div class="machine-contact">📍 Plot 3, 1/150 Kamakshi Nagar, Mugalivakkam, Chennai. Good for lab/starter models.</div>
+      </div>
+    </div>
+
+    <div class="machine-card">
+      <div class="machine-header">
+        <div class="machine-name">FreezeIndia Mfg. Pvt Ltd</div>
+        <div class="machine-badge">CONDENSER / REFRIGERATION</div>
+      </div>
+      <div class="machine-body">
+        <div class="machine-price"><div class="machine-price-num">Custom Quote</div><div class="machine-price-sub">Condenser Coils & Refrigeration Units</div></div>
+        <div class="spec-row"><span class="spec-label">Specialty</span><span class="spec-val">Condenser coils, condensing units</span></div>
+        <div class="spec-row"><span class="spec-label">Products</span><span class="spec-val">Copper tube importer/exporter</span></div>
+        <div class="spec-row"><span class="spec-label">Standard</span><span class="spec-val">National & International specs</span></div>
+        <div class="spec-row"><span class="spec-label">Website</span><span class="spec-val">freezeindia.com</span></div>
+        <div class="spec-row"><span class="spec-label">Use case</span><span class="spec-val">Refrigeration parts & components</span></div>
+        <div class="machine-contact">Useful for sourcing replacement condenser coils and refrigeration components at competitive prices.</div>
+      </div>
+    </div>
+
+    <div class="machine-card">
+      <div class="machine-header">
+        <div class="machine-name">Freezeton Technologies</div>
+        <div class="machine-badge">FREEZE DRYING SYSTEMS</div>
+      </div>
+      <div class="machine-body">
+        <div class="machine-price"><div class="machine-price-num">₹3–8L</div><div class="machine-price-sub">Commercial Food Freeze Dryers</div></div>
+        <div class="spec-row"><span class="spec-label">Capacity range</span><span class="spec-val">5 kg – 100 kg per batch</span></div>
+        <div class="spec-row"><span class="spec-label">Technology</span><span class="spec-val">Vacuum lyophilization</span></div>
+        <div class="spec-row"><span class="spec-label">Application</span><span class="spec-val">Fruits, vegetables, herbs, dairy</span></div>
+        <div class="spec-row"><span class="spec-label">Warranty</span><span class="spec-val">12–24 months standard</span></div>
+        <div class="spec-row"><span class="spec-label">Contact</span><span class="spec-val">Request quote via IndiaMART</span></div>
+        <div class="machine-contact">Contact on IndiaMART for latest pricing and specifications for your batch size requirement.</div>
+      </div>
+    </div>
+
+    <div class="machine-card">
+      <div class="machine-header">
+        <div class="machine-name">Delvac Pumps Pvt. Ltd.</div>
+        <div class="machine-badge">VACUUM SPECIALIST</div>
+      </div>
+      <div class="machine-body">
+        <div class="machine-price"><div class="machine-price-num">₹2–5L</div><div class="machine-price-sub">Food Grade Freeze Dryers</div></div>
+        <div class="spec-row"><span class="spec-label">Specialty</span><span class="spec-val">Vacuum pump systems</span></div>
+        <div class="spec-row"><span class="spec-label">Location</span><span class="spec-val">Ambattur Industrial Estate, Chennai</span></div>
+        <div class="spec-row"><span class="spec-label">Service</span><span class="spec-val">Vacuum pump maintenance + parts</span></div>
+        <div class="spec-row"><span class="spec-label">Key benefit</span><span class="spec-val">Local Chennai service support</span></div>
+        <div class="machine-contact">Best for vacuum pump spares and service in Chennai. Can also supply complete freeze dryer units.</div>
+      </div>
+    </div>
+
+    <div class="machine-card">
+      <div class="machine-header">
+        <div class="machine-name">Freeze Drying Systems Pvt. Ltd.</div>
+        <div class="machine-badge">VADODARA — NATIONAL LEADER</div>
+      </div>
+      <div class="machine-body">
+        <div class="machine-price"><div class="machine-price-num">₹5–25L</div><div class="machine-price-sub">Industrial Scale Lyophilizers</div></div>
+        <div class="spec-row"><span class="spec-label">Est.</span><span class="spec-val">Since 1995 — 30 years experience</span></div>
+        <div class="spec-row"><span class="spec-label">Range</span><span class="spec-val">Lab to 1,000+ kg industrial</span></div>
+        <div class="spec-row"><span class="spec-label">Export</span><span class="spec-val">East Europe, North Europe, South/West Europe</span></div>
+        <div class="spec-row"><span class="spec-label">Website</span><span class="spec-val">freezedryingsystems.com</span></div>
+        <div class="machine-contact">Best for scaling up to industrial size. Low capital vs imported plants. Ready spare availability.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROFIT CALCULATOR -->
+<section id="profit" class="fade-in">
+  <div class="section-tag">04 — Financial Analysis</div>
+  <h2 class="section-title">Net Profit Calculator<br>Home Business Scale</h2>
+  <p class="section-sub">Real numbers for 1–2 kg/day output. One 11 kg batch = 18–24 hrs = 1.2–1.5 kg output. Adjust below for your scenario.</p>
+
+  <div class="calc-wrap">
+    <div class="calc-title">Monthly Net Profit Estimator</div>
+    <div class="calc-grid">
+      <div class="form-group">
+        <label>Primary Product</label>
+        <select id="pSel" onchange="calc()">
+          <option value="mango">🥭 Mango (₹4,500/kg retail)</option>
+          <option value="straw">🍓 Strawberry (₹7,000/kg retail)</option>
+          <option value="amla">🫐 Amla Powder (₹5,000/kg)</option>
+          <option value="mix">🌈 Mixed blend average (₹3,800/kg)</option>
+          <option value="premium">⭐ Premium blend (₹6,500/kg)</option>
+          <option value="herbs">🌿 Herbs export (₹5,500/kg)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Daily FD Output</label>
+        <select id="kgSel" onchange="calc()">
+          <option value="1">1 kg/day (1 machine batch)</option>
+          <option value="1.5" selected>1.5 kg/day (avg daily)</option>
+          <option value="2">2 kg/day (high output)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Sales Channel</label>
+        <select id="chSel" onchange="calc()">
+          <option value="direct">Direct D2C (WhatsApp/Instagram)</option>
+          <option value="amazon">Amazon/Flipkart (−25% fees)</option>
+          <option value="mixed">Mixed channels</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Working Days/Month</label>
+        <select id="daysSel" onchange="calc()">
+          <option value="20">20 days (part-time)</option>
+          <option value="26" selected>26 days (regular)</option>
+          <option value="30">30 days (full-time)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="calc-results" id="calcResults"></div>
+
+    <div style="background:var(--cream);border-radius:12px;padding:16px;margin-bottom:16px">
+      <div style="font-size:12px;font-weight:500;color:var(--muted);margin-bottom:10px;letter-spacing:.5px;text-transform:uppercase">Per Kg Cost Breakdown</div>
+      <div id="costBreak"></div>
+    </div>
+
+    <div class="calc-note" id="calcNote"></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- WASTE / PEEL -->
+<section id="waste" class="fade-in">
+  <div class="section-tag">05 — Zero Waste Revenue</div>
+  <h2 class="section-title">Peel & Waste Conversion<br>Business Model</h2>
+  <p class="section-sub">Every batch produces 15–60% waste. With a tray dryer (₹25,000–80,000), you turn this into additional income. Zero-waste = your biggest USP.</p>
+
+  <div style="background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:18px;margin:16px 0">
+    <strong style="font-size:13px;color:var(--deep)">Drying Machine Needed:</strong>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:12px">
+      <div style="background:var(--amber-pale);border-radius:10px;padding:12px"><div style="font-size:11px;color:var(--muted)">Solar Tray Dryer</div><div style="font-family:'Space Mono',monospace;font-size:16px;color:var(--amber);font-weight:700">₹8,000–15,000</div><div style="font-size:10px;color:var(--muted)">Free energy — weather dependent</div></div>
+      <div style="background:var(--amber-pale);border-radius:10px;padding:12px"><div style="font-size:11px;color:var(--muted)">Electric Cabinet Dryer</div><div style="font-family:'Space Mono',monospace;font-size:16px;color:var(--amber);font-weight:700">₹25,000–50,000</div><div style="font-size:10px;color:var(--muted)">10 trays, consistent results</div></div>
+      <div style="background:var(--amber-pale);border-radius:10px;padding:12px"><div style="font-size:11px;color:var(--muted)">Hot Air Tray Dryer</div><div style="font-family:'Space Mono',monospace;font-size:16px;color:var(--amber);font-weight:700">₹60,000–1.5L</div><div style="font-size:10px;color:var(--muted)">Industrial grade, SIDCO Coimbatore</div></div>
+      <div style="background:var(--jade-pale);border-radius:10px;padding:12px"><div style="font-size:11px;color:var(--muted)">Food Dehydrator (starter)</div><div style="font-family:'Space Mono',monospace;font-size:16px;color:var(--jade);font-weight:700">₹3,000–8,000</div><div style="font-size:10px;color:var(--muted)">For peel drying only, home scale</div></div>
+    </div>
+    <div style="font-size:11px;color:var(--muted);margin-top:12px;padding:8px 12px;background:var(--jade-pale);border-radius:8px">📍 <strong>Where to buy in Coimbatore:</strong> SIDCO Industrial Estate Phase 2, Madukarai Road. Also: Optimus X Tech (coimbatore) supplies tray dryers.</div>
+  </div>
+
+  <div class="waste-grid">
+    <div class="waste-card easy"><div class="waste-title">🥭 Mango Peel & Seed</div>
+      <ul>
+        <li>Dry peel at 55°C → grind → cattle feed → sell ₹8–12/kg</li>
+        <li>Mango seed kernel → cold-press → cosmetic butter ₹200–400/kg</li>
+        <li>Mango seed powder → herbal supplement ₹150–300/kg</li>
+        <li>Mango peel polyphenol extract → pharma/cosmetic companies</li>
+      </ul>
+      <div style="margin-top:8px"><span class="pill pill-g">Seed butter = highest value</span></div>
+    </div>
+    <div class="waste-card easy"><div class="waste-title">🍌 Banana Peel</div>
+      <ul>
+        <li>Dry at 55°C → broiler diet supplement (7.5% inclusion) ₹10–15/kg</li>
+        <li>Bio-enzyme: peel + jaggery + water → 3 months ferment → ₹30–60/litre</li>
+        <li>Banana peel powder → skincare ingredient → export</li>
+        <li>Compost → sell to urban gardeners ₹20–30/kg</li>
+      </ul>
+      <div style="margin-top:8px"><span class="pill pill-g">Bio-enzyme = easiest income</span></div>
+    </div>
+    <div class="waste-card easy"><div class="waste-title">🟡 Jackfruit Seeds & Rind</div>
+      <ul>
+        <li>Jackfruit seeds → boil, peel, dry, grind → GF flour ₹150–300/kg</li>
+        <li>Jackfruit rind → dry → cattle/goat feed</li>
+        <li>Jackfruit seed flour → sell to bakeries, health stores</li>
+        <li>Core of jackfruit → sell fresh as "young jackfruit" veg</li>
+      </ul>
+      <div style="margin-top:8px"><span class="pill pill-g">Seed flour = premium bakery</span></div>
+    </div>
+    <div class="waste-card easy"><div class="waste-title">🫐 Amla — Zero Waste!</div>
+      <ul>
+        <li>Whole fruit used in FD — no peel waste</li>
+        <li>Amla seeds → hair oil ingredient → sell to cosmetic companies</li>
+        <li>Fresh pressed juice (before FD) → amla tonic/concentrate</li>
+        <li>FD amla powder = highest value ₹4,000–6,000/kg</li>
+      </ul>
+      <div style="margin-top:8px"><span class="pill pill-g">Best zero-waste fruit</span></div>
+    </div>
+    <div class="waste-card easy"><div class="waste-title">🍓 Strawberry Tops</div>
+      <ul>
+        <li>Strawberry calyx → dry → strawberry leaf tea (premium)</li>
+        <li>Press into juice with stems → strawberry syrup</li>
+        <li>Compost — very rich in organic matter</li>
+      </ul>
+      <div style="margin-top:8px"><span class="pill pill-g">Very minimal waste (5–8%)</span></div>
+    </div>
+
+    <div class="waste-card hard" id="pineapple-section">
+      <div class="waste-title">⚠️ Pineapple Peel — Most Difficult</div>
+      <div class="warning-box">
+        <div class="warning-title">🚨 Why Pineapple Peel is Hard</div>
+        <p style="font-size:12px;color:var(--muted)">Pineapple peel has 65–70% moisture and spoils within 2 days. It molds quickly if sun-dried. Standard drying methods fail. DO NOT attempt sun-drying — it will become unusable.</p>
+      </div>
+      <div style="margin-top:12px"><strong style="font-size:12px;color:var(--rust)">Viable Solutions:</strong></div>
+      <ul style="margin-top:6px">
+        <li>✅ Pineapple peel vinegar — ferment 3 months → ₹60–80/litre (BEST home option)</li>
+        <li>✅ Silage for dairy cattle — compact in sealed 50kg drum + jaggery water</li>
+        <li>✅ Bromelain enzyme extraction — pharma grade → ₹5,000+/kg (complex)</li>
+        <li>✅ Pineapple tepache — fermented drink → niche urban market</li>
+        <li>✅ Pineapple leaf fiber — PALF fiber for handicrafts → adds 10–15% income</li>
+        <li>❌ Do NOT sun-dry pineapple peel — will mold within 24 hrs</li>
+      </ul>
+      <div style="margin-top:10px"><span class="pill pill-r">Most difficult</span><span class="pill pill-a">Vinegar = best option</span></div>
+    </div>
+
+    <div class="waste-card easy"><div class="waste-title">💰 Who Buys Dried Peel?</div>
+      <ul>
+        <li>Local dairy farms within 30 km (call directly, sell per quintal)</li>
+        <li>Poultry farms — dried banana/guava peel ₹10–15/kg</li>
+        <li>Fish/aquaculture farms — mixed peel pellets</li>
+        <li>Nurseries — compost & bio-enzyme ₹30–60/litre</li>
+        <li>Cosmetic companies — mango seed butter ₹200–400/kg</li>
+        <li>Ayurvedic companies — mango/amla peel powder</li>
+        <li>IndiaMART listing as "dried fruit peel powder" ₹15–20/kg bulk</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SMOOTHIE SECTION -->
+<section id="smoothie" class="fade-in">
+  <div class="section-tag">06 — Hidden Revenue Stream</div>
+  <h2 class="section-title">FD Powder as Smoothie<br>Premix — Big Opportunity</h2>
+  <p class="section-sub">Your broken FD pieces from handling = zero-cost raw material for instant smoothie premix — sells at 3x the price of plain powder.</p>
+
+  <div class="smoothie-box">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px">
+      <div style="background:#fff;border-radius:10px;padding:14px;text-align:center"><div style="font-family:'Space Mono',monospace;font-size:18px;font-weight:700;color:var(--jade)">₹5,300 Cr</div><div style="font-size:10px;color:var(--muted)">India smoothie market 2024</div></div>
+      <div style="background:#fff;border-radius:10px;padding:14px;text-align:center"><div style="font-family:'Space Mono',monospace;font-size:18px;font-weight:700;color:var(--jade)">5.51%</div><div style="font-size:10px;color:var(--muted)">Market CAGR to 2033</div></div>
+      <div style="background:#fff;border-radius:10px;padding:14px;text-align:center"><div style="font-family:'Space Mono',monospace;font-size:18px;font-weight:700;color:var(--jade)">3x</div><div style="font-size:10px;color:var(--muted)">Premix vs plain powder price</div></div>
+      <div style="background:#fff;border-radius:10px;padding:14px;text-align:center"><div style="font-family:'Space Mono',monospace;font-size:18px;font-weight:700;color:var(--jade)">₹8,900 Cr</div><div style="font-size:10px;color:var(--muted)">Market size by 2033</div></div>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-card"><div class="info-icon">🥤</div><h4>Smoothie Premix Ideas (30 gm packs)</h4>
+        <ul>
+          <li>"Morning Boost" — FD Mango + Amla + Spinach → ₹180–250/pack</li>
+          <li>"Tropical Mix" — FD Pineapple + Coconut + Banana → ₹150–200/pack</li>
+          <li>"Berry Immunity" — FD Strawberry + Amla + Guava → ₹200–299/pack</li>
+          <li>"Mango Lassi Mix" — FD Mango + dried yogurt → ₹149–199/pack</li>
+          <li>"Green Detox" — FD Spinach + Kale + Ginger → ₹150–250/pack</li>
+        </ul>
+      </div>
+      <div class="info-card"><div class="info-icon">🛒</div><h4>Where to Sell Smoothie Premix</h4>
+        <ul>
+          <li>Amazon India (health food category)</li>
+          <li>Flipkart Health+ / Blinkit quick commerce</li>
+          <li>D2C Shopify store + Instagram reels</li>
+          <li>Gyms and fitness centers (bulk supply)</li>
+          <li>Corporate wellness programs</li>
+          <li>Hospitals, dietician clinics</li>
+          <li>B2B: private label for nutraceutical brands</li>
+          <li>Export to Gulf NRI market</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="smoothie-verdict">
+      <strong style="color:var(--jade);display:block;margin-bottom:6px">✅ Verdict: Excellent Idea — Do This From Day 1</strong>
+      <p>Branded smoothie premix sells at ₹8,000–12,000/kg equivalent vs ₹2,000–4,000/kg plain powder. The broken FD pieces cost you ₹0 extra. Instagram "pour and blend" videos are naturally viral — best marketing is showing the product being made. Repeat purchase rate is high: once a customer loves your mango smoothie, they reorder monthly. FSSAI label approval needed: label as "Freeze-Dried Fruit Powder Smoothie Mix" with full nutritional facts.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ORGANIC FARMERS -->
+<section id="farmers" class="fade-in">
+  <div class="section-tag">07 — Organic Sourcing</div>
+  <h2 class="section-title">Organic Farmers &<br>Direct Farm Contacts</h2>
+  <p class="section-sub">Organic-sourced products command 30–50% premium. Even "naturally grown" (pesticide-free, uncertified) improves your brand story significantly.</p>
+
+  <div class="farmer-grid">
+    <div class="farmer-card"><div class="farmer-name">Rangamalai Organic Farms</div><div class="farmer-loc">Vellayampatti, Karur District, TN</div><div class="farmer-desc">Network of 100+ natural farmers across Tamil Nadu. Native seed bank, farm-to-brand studio. Direct bulk supply available. UN recognized for sustainability.</div><div class="farmer-contact">🌐 manvasanai.in | 100+ farmer network | Karur</div></div>
+    <div class="farmer-card"><div class="farmer-name">Thuadai Organic Farm</div><div class="farmer-loc">Kukkal Village, Nilgiris District, TN</div><div class="farmer-desc">First TNAU-certified organic farm in Nilgiris. 13 km from Kotagiri. Strawberry, avocado, broccoli, carrot. Free guided farm tours. Training for agri students.</div><div class="farmer-contact">📍 Kukkal, Nilgiris 643217 | TNAU Certified | Free tours</div></div>
+    <div class="farmer-card"><div class="farmer-name">CV Organic Farms</div><div class="farmer-loc">Thandikudi, Palani Hills, Kodaikanal</div><div class="farmer-desc">Natural farming at 1,500m altitude. Virupakshi hill banana (GI variety). Seasonal exotic fruits and vegetables. No chemical inputs.</div><div class="farmer-contact">🌐 cvorganicfarms.com | Kodaikanal range | Hill banana</div></div>
+    <div class="farmer-card"><div class="farmer-name">Sigma Estates</div><div class="farmer-loc">Kotagiri, Nilgiris, TN</div><div class="farmer-desc">18.9 acre permaculture farm. Seasonal and exotic fruits, premium tea, fresh vegetables. Handpicked within 16 hours of order. Direct supply to processors.</div><div class="farmer-contact">🌐 sigmafarmersmarket.com | Permaculture | Nilgiris</div></div>
+    <div class="farmer-card"><div class="farmer-name">myHarvest Farms</div><div class="farmer-loc">Chennai (farm aggregator, TN-wide)</div><div class="farmer-desc">Aggregates certified organic farms across Tamil Nadu. 24-hour delivery to Chennai. Good for small weekly trial orders before direct farm partnership.</div><div class="farmer-contact">🌐 myharvestfarms.com | Pan-TN sourcing | Chennai delivery</div></div>
+    <div class="farmer-card"><div class="farmer-name">TNAU Organic Farmer Database</div><div class="farmer-loc">Tamil Nadu Agricultural University, Coimbatore</div><div class="farmer-desc">Free certified farmer matching service. Access to 65,000+ acres under organic farming in TN. Top districts: Nilgiris, Erode, Dindigul, Coimbatore, Tirupur.</div><div class="farmer-contact">🌐 agritech.tnau.ac.in/org_farm | Free resource | Coimbatore</div></div>
+    <div class="farmer-card"><div class="farmer-name">Uzhavar Sandhais (Weekly Markets)</div><div class="farmer-loc">All districts across Tamil Nadu</div><div class="farmer-desc">Government-run direct farmer markets every week in all districts. Farmers sell directly — no middlemen. Best prices, freshest produce, organic often available.</div><div class="farmer-contact">Visit your district Uzhavar Sandhai | Weekly | All TN</div></div>
+    <div class="farmer-card"><div class="farmer-name">Pachaa Traders</div><div class="farmer-loc">Chennai, Bengaluru, Coimbatore</div><div class="farmer-desc">Wholesale supplier of organic traditional and natural products. Pioneer since 2008. Herbs, spices, traditional products at wholesale rates. B2B organic supplier.</div><div class="farmer-contact">🌐 trade.pachaa.in | Wholesale organic | Chennai hub</div></div>
+  </div>
+
+  <div style="background:var(--jade-pale);border-radius:var(--r);padding:20px;margin-top:16px;border:1px solid rgba(42,122,90,0.2)">
+    <strong style="font-size:13px;color:var(--jade);display:block;margin-bottom:10px">How to Connect — Step by Step</strong>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;font-size:12px;color:var(--muted)">
+      <div>1. Visit Uzhavar Sandhai in your district weekly — farmers sell directly, no middleman price</div>
+      <div>2. Contact TNAU Organic Farming Research Station, Coimbatore — free matching</div>
+      <div>3. Join Tamil Nadu Organic Farmers Association (TNOFA) — 500+ farmers on WhatsApp</div>
+      <div>4. Contract farming: pay 10–15% premium over mandi → get guaranteed weekly supply + first pick of best quality</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- MACHINE SPARES -->
+<section id="spares" class="fade-in">
+  <div class="section-tag">08 — Maintenance</div>
+  <h2 class="section-title">Machine Spare Parts —<br>What Breaks & Where to Buy</h2>
+  <p class="section-sub">Annual maintenance budget: ₹8,000–15,000. This prevents major breakdowns costing ₹30,000+. Keep critical spares stocked always.</p>
+
+  <div class="parts-grid">
+    <div class="part-card">
+      <div class="part-name">Vacuum Pump Oil <span class="part-badge-critical">MOST CRITICAL</span></div>
+      <div class="part-price">₹400–800/litre</div>
+      <div class="part-detail">Change every 20–25 batches. If oil turns milky or dark = immediate change. Signs of failure: slow vacuum pull, unusual noise. Keep 2 litres always in stock.</div>
+      <div class="part-where">🛒 Delvac Pumps, Ambattur, Chennai | IndiaMART: "vacuum pump oil"</div>
+    </div>
+    <div class="part-card">
+      <div class="part-name">Vacuum Pump (Full) <span class="part-badge-critical">CRITICAL</span></div>
+      <div class="part-price">₹8,000–25,000</div>
+      <div class="part-detail">Rotary vane oil-sealed type most common. Life: 3–5 years with proper maintenance. Signs of failure: vacuum won't reach target level, oil milky within 5 batches.</div>
+      <div class="part-where">🛒 Original supplier first | Delvac Pumps Chennai | IndiaMART "rotary vane pump"</div>
+    </div>
+    <div class="part-card">
+      <div class="part-name">Door Gasket / O-ring <span class="part-badge-moderate">MODERATE</span></div>
+      <div class="part-price">₹300–1,500</div>
+      <div class="part-detail">Check every 3 months for cracks. If vacuum drops faster than normal = suspect door seal. Replace immediately. Keep 1 spare sealed in box always.</div>
+      <div class="part-where">🛒 Original manufacturer only (Esquire/Delvac). NOT generic — must be exact fit.</div>
+    </div>
+    <div class="part-card">
+      <div class="part-name">Refrigerant Recharge <span class="part-badge-moderate">YEARLY</span></div>
+      <div class="part-price">₹2,000–5,000</div>
+      <div class="part-detail">R404a or R507 refrigerant. Check pressure annually. If condenser can't reach -40°C = refrigerant low. Needs licensed HVAC technician.</div>
+      <div class="part-where">🛒 Perambur AC/refrigeration market, Chennai | Any licensed HVAC tech</div>
+    </div>
+    <div class="part-card">
+      <div class="part-name">Temperature Sensor <span class="part-badge-moderate">MODERATE</span></div>
+      <div class="part-price">₹500–2,500</div>
+      <div class="part-detail">If shelf temp readings are erratic or wrong — sensor fault. Also check thermocouple connections first before replacing. Accuracy critical for product quality.</div>
+      <div class="part-where">🛒 Original manufacturer | IndiaMART: "thermocouple sensor food industry"</div>
+    </div>
+    <div class="part-card">
+      <div class="part-name">Compressor (Full) <span class="part-badge-critical">EXPENSIVE</span></div>
+      <div class="part-price">₹15,000–60,000</div>
+      <div class="part-detail">Rarely fails if maintained. Life: 8–12 years. Signs of failure: machine won't cool, compressor overheats, refrigerant pressure drop. Requires licensed technician.</div>
+      <div class="part-where">🛒 Godrej/Blue Star service centers | Perambur refrigeration market, Chennai</div>
+    </div>
+    <div class="part-card">
+      <div class="part-name">Inlet Filter <span class="part-badge-moderate">ROUTINE</span></div>
+      <div class="part-price">₹200–500</div>
+      <div class="part-detail">Protects vacuum pump from moisture and particles. Replace every 20–25 batches along with oil change. If clogged = vacuum pump struggles and oil gets contaminated faster.</div>
+      <div class="part-where">🛒 Original supplier | Keep 2–3 in stock always</div>
+    </div>
+    <div class="part-card">
+      <div class="part-name">PLC / Control Board <span class="part-badge-moderate">RARE BUT COSTLY</span></div>
+      <div class="part-price">₹3,000–15,000</div>
+      <div class="part-detail">Rarely fails. If display goes blank or shows errors repeatedly = control board issue. Always get manufacturer support first — often software reset solves it.</div>
+      <div class="part-where">🛒 Only from original manufacturer. Keep manufacturer contact saved always.</div>
+    </div>
+  </div>
+
+  <div style="background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:20px;margin-top:16px">
+    <strong style="font-size:13px;color:var(--deep);display:block;margin-bottom:12px">Maintenance Calendar</strong>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;font-size:12px">
+      <div style="background:var(--amber-pale);padding:10px;border-radius:8px"><strong style="color:var(--amber)">After Every Batch:</strong><br>Defrost condenser ice, wipe trays, check pump oil color</div>
+      <div style="background:var(--amber-pale);padding:10px;border-radius:8px"><strong style="color:var(--amber)">Every 20–25 Batches:</strong><br>Change vacuum pump oil (₹400–800), replace inlet filter</div>
+      <div style="background:var(--jade-pale);padding:10px;border-radius:8px"><strong style="color:var(--jade)">Every 3 Months:</strong><br>Check door seals, test refrigerant pressure, heating elements</div>
+      <div style="background:var(--jade-pale);padding:10px;border-radius:8px"><strong style="color:var(--jade)">Annually:</strong><br>Full service by technician (₹1,500–3,000 incl. minor parts)</div>
+    </div>
+    <div style="margin-top:12px;background:var(--cream);padding:12px;border-radius:8px;font-size:11px;color:var(--muted)"><strong>Always keep in stock:</strong> 1 door seal · 2 litres vacuum pump oil · 2 inlet filters · 1 pressure sensor · Manufacturer contact number saved</div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 10 YEAR GROWTH -->
+<section id="growth" class="fade-in">
+  <div class="section-tag">09 — Business Vision</div>
+  <h2 class="section-title">10-Year Growth Projection<br>& Market Opportunity</h2>
+  <p class="section-sub">Is this a good business? Yes. You are entering at the perfect time — India's health snack market is at its inflection point and freeze-drying is still rare among small Tamil Nadu producers.</p>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:20px 0">
+    <div style="background:var(--deep);color:#fff;border-radius:var(--r);padding:18px"><div style="font-family:'Playfair Display',serif;font-size:28px;font-weight:900;color:var(--amber-light)">$10B+</div><div style="font-size:11px;color:rgba(255,255,255,0.6);margin-top:4px">Global FD fruits market 2026. Growing 7.7%/yr to $21B by 2036</div></div>
+    <div style="background:var(--deep);color:#fff;border-radius:var(--r);padding:18px"><div style="font-family:'Playfair Display',serif;font-size:28px;font-weight:900;color:var(--amber-light)">$8B</div><div style="font-size:11px;color:rgba(255,255,255,0.6);margin-top:4px">India nutraceutical market. Growing 15–20% per year</div></div>
+    <div style="background:var(--deep);color:#fff;border-radius:var(--r);padding:18px"><div style="font-family:'Playfair Display',serif;font-size:28px;font-weight:900;color:var(--amber-light)">₹5,300 Cr</div><div style="font-size:11px;color:rgba(255,255,255,0.6);margin-top:4px">India smoothie premix market → ₹8,900 Cr by 2033</div></div>
+    <div style="background:var(--deep);color:#fff;border-radius:var(--r);padding:18px"><div style="font-family:'Playfair Display',serif;font-size:28px;font-weight:900;color:var(--amber-light)">Very Low</div><div style="font-size:11px;color:rgba(255,255,255,0.6);margin-top:4px">Local competition in TN. Blue ocean opportunity right now</div></div>
+  </div>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-dot">Y0</div>
+      <div class="timeline-content">
+        <div class="tl-phase">Home Start — Now to Month 6</div>
+        <div class="tl-title">1 Machine, Home Kitchen, FSSAI + Amazon Listing</div>
+        <div class="tl-metrics">
+          <div class="tl-metric"><div class="val">₹4–6L</div><div class="lbl">Investment</div></div>
+          <div class="tl-metric"><div class="val">₹30–70K</div><div class="lbl">Monthly Revenue</div></div>
+          <div class="tl-metric"><div class="val">₹15–35K</div><div class="lbl">Net Profit/mo</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot">Y1</div>
+      <div class="timeline-content">
+        <div class="tl-phase">Growth — Year 1–2</div>
+        <div class="tl-title">2nd Machine, Own Brand, Local Retail + Amazon FBA</div>
+        <div class="tl-metrics">
+          <div class="tl-metric"><div class="val">+₹3–5L</div><div class="lbl">Investment</div></div>
+          <div class="tl-metric"><div class="val">₹1–2L</div><div class="lbl">Monthly Revenue</div></div>
+          <div class="tl-metric"><div class="val">₹40–80K</div><div class="lbl">Net Profit/mo</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot green">Y3</div>
+      <div class="timeline-content">
+        <div class="tl-phase green">Scale — Year 3–5</div>
+        <div class="tl-title">Dedicated Unit, 4–6 Machines, 3–5 Staff, Export Begins</div>
+        <div class="tl-metrics">
+          <div class="tl-metric"><div class="val">+₹15–25L</div><div class="lbl">Investment</div></div>
+          <div class="tl-metric"><div class="val">₹5–15L</div><div class="lbl">Monthly Revenue</div></div>
+          <div class="tl-metric"><div class="val">₹1.5–4.5L</div><div class="lbl">Net Profit/mo</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot green">Y6</div>
+      <div class="timeline-content">
+        <div class="tl-phase green">Mid-Scale — Year 6–8</div>
+        <div class="tl-title">APEDA Export, Private Label B2B, Gulf + UK Markets</div>
+        <div class="tl-metrics">
+          <div class="tl-metric"><div class="val">+₹1–2 Cr</div><div class="lbl">Investment</div></div>
+          <div class="tl-metric"><div class="val">₹25–60L</div><div class="lbl">Monthly Revenue</div></div>
+          <div class="tl-metric"><div class="val">₹7–18L</div><div class="lbl">Net Profit/mo</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot green">Y10</div>
+      <div class="timeline-content">
+        <div class="tl-phase green">Large Scale — Year 9–10</div>
+        <div class="tl-title">10+ Machines, Institutional B2B, EU/Gulf Export, Investor Ready</div>
+        <div class="tl-metrics">
+          <div class="tl-metric"><div class="val">₹5–10 Cr total</div><div class="lbl">Total Investment</div></div>
+          <div class="tl-metric"><div class="val">₹1–3 Cr</div><div class="lbl">Monthly Revenue</div></div>
+          <div class="tl-metric"><div class="val">₹25–60L</div><div class="lbl">Net Profit/mo</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px">
+    <div class="info-card"><div class="info-icon">✅</div><h4>Why This Business Scales</h4>
+      <ul>
+        <li>12–18 month shelf life — no perishability pressure</li>
+        <li>Tamil Nadu raw material abundant and cheap</li>
+        <li>Multiple revenue streams (snack + powder + peel + export)</li>
+        <li>India FD snack market still underserved — blue ocean</li>
+        <li>PMFME scheme covers 35% of plant cost (govt subsidy)</li>
+        <li>APEDA export registration opens Gulf/UK/Singapore</li>
+        <li>D2C brand with ₹0 budget via Instagram reels</li>
+        <li>Curry leaves + amla = India-exclusive products</li>
+      </ul>
+    </div>
+    <div class="info-card"><div class="info-icon">⚠️</div><h4>Risks to Manage</h4>
+      <ul>
+        <li>Chennai power cuts — UPS/generator ₹30–60K needed</li>
+        <li>Moisture absorption post-packing — nitrogen flush essential</li>
+        <li>Seasonal price spikes — buy & freeze in peak season</li>
+        <li>Amazon fees 20–30% — build own D2C channel fast</li>
+        <li>Machine downtime — keep spare parts stock</li>
+        <li>Slow customer education — make process content (viral)</li>
+        <li>Competition from Moon Foods, Freeter, Bonvie scaling</li>
+      </ul>
+    </div>
+  </div>
+
+  <div style="background:linear-gradient(135deg,var(--deep),#2D2416);border-radius:var(--r);padding:28px;margin-top:20px;color:#fff">
+    <div style="font-family:'Playfair Display',serif;font-size:22px;font-weight:900;color:var(--amber-light);margin-bottom:12px">Final Verdict</div>
+    <p style="font-size:14px;color:rgba(255,255,255,0.8);line-height:1.8">This is a genuinely good business for 2026–2036. The timing is perfect — health snack market growing, Tamil Nadu has natural raw material advantage, and freeze-drying remains rare among small producers. Start with your 3 hero products: <strong style="color:var(--amber-light)">Mango + Amla + Banana</strong>. Get FSSAI within 30 days. List on Amazon within 60 days. Build a smoothie premix sub-brand on Instagram. The peel income de-risks the model by converting waste to revenue. Realistic home-scale net profit after 6 months: <strong style="color:var(--amber-light)">₹35,000–55,000/month</strong>. At 10-year scaled investment with 10+ machines and export: a <strong style="color:var(--amber-light)">₹3–8 crore/year revenue business</strong>.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">FrostCraft</div>
+  <p>Freeze-Dried Business Complete Guide 2026 — Tamil Nadu, India</p>
+  <p style="margin-top:6px">Based on Flex Foods Ltd. product catalogue · Live mandi prices (April 2026) · Verified supplier data</p>
+  <div class="disclaimer">This guide is for informational purposes only. All prices, margins, and projections are estimates based on current market data and are subject to change. Conduct your own due diligence before making investment decisions. Consult a financial advisor for business planning.</div>
+</footer>
+
+<script>
+// Tab switching
+function switchTab(group, id, btn) {
+  document.querySelectorAll('[id^="'+group+'-"]').forEach(el => el.classList.remove('active'));
+  document.getElementById(group+'-'+id).classList.add('active');
+  btn.closest('.tab-group').querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+// Profit calculator
+const products = {
+  mango:   { sell: 4500, raw: 90,  inp: 9.5, label: 'Mango' },
+  straw:   { sell: 7000, raw: 200, inp: 9,   label: 'Strawberry' },
+  amla:    { sell: 5000, raw: 45,  inp: 8,   label: 'Amla' },
+  mix:     { sell: 3800, raw: 60,  inp: 10,  label: 'Mixed blend' },
+  premium: { sell: 6500, raw: 180, inp: 9,   label: 'Premium blend' },
+  herbs:   { sell: 5500, raw: 80,  inp: 8,   label: 'Herbs' }
+};
+
+function fmt(n) { return '₹' + Math.round(n).toLocaleString('en-IN'); }
+
+function calc() {
+  const p = products[document.getElementById('pSel').value];
+  const kg = parseFloat(document.getElementById('kgSel').value);
+  const ch = document.getElementById('chSel').value;
+  const days = parseInt(document.getElementById('daysSel').value);
+  const channelFee = ch === 'direct' ? 1 : ch === 'amazon' ? 0.75 : 0.88;
+
+  const rawC = p.raw * p.inp;
+  const energy = 90, pkg = 50 * 7, transport = 35, overhead = 120;
+  const totalCostPerKg = rawC + energy + pkg + transport + overhead;
+  const revenuePerKg = p.sell * channelFee;
+  const profitPerKg = revenuePerKg - totalCostPerKg;
+  const margin = Math.round((profitPerKg / revenuePerKg) * 100);
+
+  const monthKg = kg * days;
+  const monthRev = monthKg * revenuePerKg;
+  const monthCost = monthKg * totalCostPerKg;
+  const fdProfit = monthRev - monthCost;
+  const peelInc = monthKg * 0.3 * 8 * 10;
+  const powderInc = monthKg * 0.1 * 2000;
+  const totalNet = fdProfit + peelInc + powderInc;
+
+  document.getElementById('calcResults').innerHTML = `
+    <div class="result-card"><div class="result-num">${monthKg.toFixed(1)} kg</div><div class="result-label">Monthly FD Output (${kg}kg × ${days} days)</div></div>
+    <div class="result-card"><div class="result-num">${fmt(monthRev)}</div><div class="result-label">Gross Revenue (after channel fees)</div></div>
+    <div class="result-card"><div class="result-num">${margin}%</div><div class="result-label">Margin on FD Product</div></div>
+    <div class="result-card green"><div class="result-num">${fmt(totalNet)}</div><div class="result-label">Total Net Profit/Month (incl. waste income)</div></div>
+  `;
+
+  document.getElementById('costBreak').innerHTML = `
+    <table style="width:100%;font-size:12px;border-collapse:collapse">
+      <tr style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border)"><td style="color:var(--muted)">Raw material (${p.inp}kg × ₹${p.raw})</td><td style="font-weight:500">${fmt(rawC)}</td></tr>
+      <tr style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border)"><td style="color:var(--muted)">Electricity (freeze dryer 20+ hrs)</td><td style="font-weight:500">${fmt(energy)}</td></tr>
+      <tr style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border)"><td style="color:var(--muted)">Packaging (50 packs × 20 gm × ₹7)</td><td style="font-weight:500">${fmt(pkg)}</td></tr>
+      <tr style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border)"><td style="color:var(--muted)">Transport & delivery</td><td style="font-weight:500">${fmt(transport)}</td></tr>
+      <tr style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border)"><td style="color:var(--muted)">FSSAI + overheads</td><td style="font-weight:500">${fmt(overhead)}</td></tr>
+      <tr style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:2px solid var(--amber);font-weight:600"><td>Total cost/kg</td><td>${fmt(totalCostPerKg)}</td></tr>
+      <tr style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border)"><td style="color:var(--muted)">Revenue/kg (after channel fee)</td><td style="font-weight:500;color:var(--jade)">${fmt(revenuePerKg)}</td></tr>
+      <tr style="display:flex;justify-content:space-between;padding:6px 0;font-weight:700;font-size:13px"><td>Profit/kg from FD</td><td style="color:var(--jade)">${fmt(profitPerKg)}</td></tr>
+      <tr style="display:flex;justify-content:space-between;padding:5px 0;border-top:1px dashed var(--border);color:var(--muted)"><td>+ Peel/waste income (est.)</td><td style="color:var(--jade)">+${fmt(peelInc)}</td></tr>
+      <tr style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border);color:var(--muted)"><td>+ FD powder off-cuts (10%)</td><td style="color:var(--jade)">+${fmt(powderInc)}</td></tr>
+    </table>
+  `;
+
+  document.getElementById('calcNote').innerHTML = `<strong>Note:</strong> These are estimates based on live Tamil Nadu mandi prices (April 2026). Direct D2C (WhatsApp/Instagram) gives maximum margin. Amazon/Flipkart deducts 20–30% in platform fees. Seasonal raw material price swings can affect results by 15–25%. Begin with mango in peak season (May–July) for best first-batch economics.`;
+}
+
+// Fade in on scroll
+const fades = document.querySelectorAll('.fade-in');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => { if(e.isIntersecting) { setTimeout(() => e.target.classList.add('visible'), i * 80); }});
+}, { threshold: 0.08 });
+fades.forEach(el => observer.observe(el));
+
+// Init
+calc();
+</script>
+</body>
+</html>
